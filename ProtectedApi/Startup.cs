@@ -11,7 +11,6 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Linq;
 using System.Security.Claims;
-using System.Threading.Tasks;
 
 namespace ProtectedApi
 {
@@ -45,28 +44,6 @@ namespace ProtectedApi
             })
                 .AddJwtBearer(options =>
                 {
-                    options.Events = new JwtBearerEvents()
-                    {
-                        OnMessageReceived = msg =>
-                        {
-                            var token = msg?.Request.Headers.Authorization.ToString();
-                            string path = msg?.Request.Path ?? "";
-                            if (!string.IsNullOrEmpty(token))
-
-                            {
-                                Console.WriteLine("Access token");
-                                Console.WriteLine($"URL: {path}");
-                                Console.WriteLine($"Token: {token}\r\n");
-                            }
-                            else
-                            {
-                                Console.WriteLine("Access token");
-                                Console.WriteLine("URL: " + path);
-                                Console.WriteLine("Token: No access token provided\r\n");
-                            }
-                            return Task.CompletedTask;
-                        }
-                    };
                     options.Authority = Configuration["IdentityServer:Authority"];
                     options.Audience = "api1"; // Ensure this matches the audience claim in the token
                     options.TokenValidationParameters = new TokenValidationParameters
