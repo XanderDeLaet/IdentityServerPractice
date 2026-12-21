@@ -1,4 +1,5 @@
 ﻿using IdentityServer.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
@@ -41,6 +42,7 @@ namespace IdentityServer.Controllers
         }
 
         [HttpPost("change-role")]
+        [Authorize(Roles = "admin")]
         public async Task<IActionResult> ChangeRole([FromBody] ChangeRoleModel model)
         {
             var user = await _userManager.FindByNameAsync(model.Username);
